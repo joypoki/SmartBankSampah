@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBankSampah - Klasifikasi &amp; Estimasi Nilai Sampah</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f7f4;
+            color: #1f2933;
+            padding: 24px 16px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0 0 6px;
+            color: #166534;
+            font-size: 1.75rem;
+        }
+
+        .header p {
+            margin: 0;
+            color: #52606d;
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            margin-bottom: 18px;
+        }
+
+        .alert-err {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+        }
+
+        .alert-warn {
+            background: #fffbeb;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.88rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+        }
+
+        input[type="file"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd2d9;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+            background: #f9fafb;
+        }
+
+        .preview-box {
+            display: none;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .preview-box img {
+            max-height: 220px;
+            border-radius: 10px;
+            border: 1px solid #e4e7eb;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #16a34a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #15803d;
+        }
+
+        .btn-secondary {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: #e4e7eb;
+            color: #1f2933;
+            margin-top: 14px;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd2d9;
+        }
+
+        .res-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        @media (max-width: 600px) {
+            .res-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .res-img {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid #e4e7eb;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .res-title {
+            margin: 8px 0 4px;
+            font-size: 1.45rem;
+        }
+
+        .bar-bg {
+            width: 100%;
+            background: #e4e7eb;
+            border-radius: 999px;
+            height: 10px;
+            overflow: hidden;
+            margin: 6px 0 4px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0;
+            background: #16a34a;
+            transition: width 0.4s ease;
+        }
+
+        .price-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 12px;
+        }
+
+        .price-total {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #166534;
+            margin: 4px 0 0;
+        }
+
+        .saran-box {
+            margin-top: 12px;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: #3e4c59;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 8px 10px;
+            border-bottom: 1px solid #e4e7eb;
+        }
+
+        th {
+            color: #52606d;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #7b8794;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SmartBankSampah</h1>
+            <p>Klasifikasi 12 jenis sampah (CNN MobileNetV2) &amp; estimasi nilai daur ulang</p>
+        </div>
+
+        <div class="card">
+            {% if error %}
+            <div class="alert-err">{{ error }}</div>
+            {% endif %}
+
+            {% if result %}
+            <div class="res-grid">
+                <div>
+                    <img src="{{ result.img_data }}" alt="Foto sampah" class="res-img">
+                </div>
+                <div>
+                    <span class="badge">{{ result.kategori }}</span>
+                    <h2 class="res-title">{{ result.label }}</h2>
+                    <div style="font-size:0.88rem; color:#52606d;">Tingkat keyakinan: <strong>{{ result.confidence
+                            }}%</strong></div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" id="confBar" data-width="{{ result.confidence }}"></div>
+                    </div>
+
+                    {% if result.low_conf %}
+                    <div class="alert-warn">Keyakinan model di bawah 60%. Coba ambil foto lebih dekat dengan pencahayaan
+                        lebih terang.</div>
+                    {% endif %}
+
+                    <div class="price-box">
+                        <div style="font-size:0.86rem; color:#52606d;">{{ result.berat }} kg &times; {{ result.harga_kg
+                            }}/kg</div>
+                        <div class="price-total">{{ result.total_rp }}</div>
+                    </div>
+
+                    <div class="saran-box">
+                        <strong>Saran penanganan:</strong><br>{{ result.saran }}
+                    </div>
+                </div>
+            </div>
+            <a href="/" class="btn btn-secondary">Cek Sampah Lain</a>
+            {% else %}
+            <form method="POST" enctype="multipart/form-data"
+                onsubmit="document.getElementById('submitBtn').innerText='Memproses...';">
+                <label for="image">Foto Sampah (JPG, JPEG, PNG, WEBP &mdash; maks 5 MB)</label>
+                <input type="file" id="image" name="image" accept="image/*" capture="environment"
+                    onchange="previewFoto(event)">
+
+                <div class="preview-box" id="previewBox">
+                    <img id="previewImg" src="" alt="Preview">
+                </div>
+
+                <label for="berat">Perkiraan Berat Sampah (kg)</label>
+                <input type="number" id="berat" name="berat" step="0.01" min="0.01" value="1" required>
+
+                <button type="submit" id="submitBtn" class="btn">Klasifikasi &amp; Hitung Nilai</button>
+            </form>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3 style="margin:0 0 10px; font-size:1rem;">Daftar Tarif Acuan Bank Sampah (Ilustrasi)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jenis Sampah</th>
+                        <th>Kategori</th>
+                        <th>Tarif / kg</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in tarif_list %}
+                    <tr>
+                        <td>{{ item.label }}</td>
+                        <td>{{ item.kategori }}</td>
+                        <td>{{ item.harga }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            Dataset: Garbage Classification (12 kelas, 15.515 gambar) &bull; Model: MobileNetV2 (Test Acc 95,34%)
+        </div>
+    </div>
+
+    <script>
+        function previewFoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('previewImg').src = e.target.result;
+                document.getElementById('previewBox').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        const confBar = document.getElementById('confBar');
+        if (confBar) {
+            confBar.style.width = confBar.dataset.width + '%';
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Dataset (ukuran besar, tautan dicantumkan di README.md)
+garbage_classification/
+dataset_split/
+
+# Folder gambar uji lokal (opsional jika tidak ingin di-upload)
+gambar/
+
+# Python cache & temporary files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Dokumen soal / file Office sementara
+*.docx
+~$*.docx
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

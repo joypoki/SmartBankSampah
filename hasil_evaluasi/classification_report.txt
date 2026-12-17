@@ -1,0 +1,20 @@
+Test Accuracy: 0.9534 | Test Loss: 0.1523
+
+              precision    recall  f1-score   support
+
+     battery     0.9778    0.9231    0.9496       143
+  biological     0.9932    0.9866    0.9899       149
+ brown-glass     0.9770    0.9239    0.9497        92
+   cardboard     0.9556    0.9556    0.9556       135
+     clothes     0.9887    0.9800    0.9843       800
+ green-glass     0.9588    0.9789    0.9688        95
+       metal     0.8162    0.9569    0.8810       116
+       paper     0.9667    0.9177    0.9416       158
+     plastic     0.8583    0.8321    0.8450       131
+       shoes     0.9539    0.9732    0.9635       298
+       trash     0.9279    0.9717    0.9493       106
+ white-glass     0.8803    0.8803    0.8803       117
+
+    accuracy                         0.9534      2340
+   macro avg     0.9379    0.9400    0.9382      2340
+weighted avg     0.9548    0.9534    0.9536      2340
